@@ -11,3 +11,4 @@ __pycache__/
 /Method/*.json
 /neurons.png
 /benchmark/generalization/*_summary.json
+/config/
