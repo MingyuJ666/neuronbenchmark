@@ -1,0 +1,13 @@
+/Disentangling-Memory-and-Reasoning/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.venv/
+*.npz
+*.sqlite*
+*.parquet
+*.jsonl
+/Method/*.json
+/neurons.png
+/benchmark/generalization/*_summary.json

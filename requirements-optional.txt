@@ -1,0 +1,6 @@
+-r requirements.txt
+datasets==5.1.0
+pyarrow==26.0.0
+together==3.7.0
+python-dotenv==1.2.4
+matplotlib
