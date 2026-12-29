@@ -12,3 +12,5 @@ __pycache__/
 /neurons.png
 /benchmark/generalization/*_summary.json
 /config/
+/benchmark/generalization/pilot/
+/benchmark/generalization/joint/

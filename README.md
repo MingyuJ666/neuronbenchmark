@@ -4,11 +4,21 @@
 
 [研究计划](PLAN.md) · [数据格式与查询示例](benchmark/generalization/README.md)
 
+准备好 WordNet 和本地 Llama 分词器后，在仓库根目录运行一条命令构建联合数据集。已有索引和英文边会复用，结果写入 `benchmark/generalization/joint/probes.jsonl`。
+
+```bash
+bash benchmark/build.sh
+```
+
 ## 当前进展
 
 已实现英文 WordNet 全词表扫描和指定神经元复测。WordNet 3.0 索引有 117,659 个词义集合和 148,730 个去重词条。每个词条使用同一个前缀 `The term`。模型为 Llama 3.1 8B Instruct，扫描 32 层的 458,752 个 MLP 通道。
 
 在这次扫描中，第 30 层 3382 号神经元对 147,866 个词条都进入了前十。如此普遍的响应说明，仅凭排名很难判断神经元对某个概念是否有选择性。当前结果也无法区分同一拼写的不同词义。
+
+已生成[词义配对试验集](benchmark/generalization/README.md#第二阶段试验集)，覆盖 58,617 个词义，包含 87,058 组目标词、同类干扰词和跨类别对照。该阶段已完成数据和分词审计，尚未在这些语境中测量激活。
+
+[WordNet 与 ConceptNet 联合试验集](benchmark/generalization/README.md#wordnet-与-conceptnet-联合试验集)已接入 9 类关系，生成 213,678 条候选样本，包含 11,509 条英文填空样本。
 
 ## 复现
 
